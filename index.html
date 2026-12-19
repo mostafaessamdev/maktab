@@ -250,13 +250,13 @@ function renderKpis(){
     <div class="kpi"><span>إجمالي المرتبات</span><b>${money(total)}</b></div>`;
 }
 function renderAtt(){
-  const head=`<thead><tr><th>الموظف</th>${days.map(d=>`<th>${dshort.format(new Date(d+'T00:00:00'))}</th>`).join('')}<th>الشهر</th></tr></thead>`;
+  const head=`<thead><tr><th>الموظف</th>${days.map(d=>`<th>${dshort.format(new Date(d+'T00:00:00'))}</th>`).join('')}<th>ملخص</th></tr></thead>`;
   const body=state.emps.map(e=>{
     const c=counts(e.id);
     return `<tr><td><b>${esc(e.name)}</b><div class="hint">${esc(e.role)}</div></td>${days.map(d=>{
       const s=statusOf(e.id,d);
       return `<td><button class="cell ${s==='ح'?'h':s==='ت'?'t':s==='غ'?'g':'j'}" type="button" data-cell="${e.id}|${d}" title="${ST[s]}">${s}</button></td>`;
-    }).join('')}<td class="hint">${c.h}ح · ${c.t}ت · ${c.g}غ</td></tr>`;
+    }).join('')}<td class="hint">حضور ${c.h} · تأخير ${c.t} · غياب ${c.g}</td></tr>`;
   }).join('');
   $('#att').innerHTML=head+'<tbody>'+body+'</tbody>';
 }
